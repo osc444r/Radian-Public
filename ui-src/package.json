@@ -1,0 +1,8 @@
+{
+  "name": "radian-public-ui",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "react": "19.2.8", "react-dom": "19.2.8", "d3-scale": "4.0.2", "d3-shape": "3.2.0" },
+  "devDependencies": { "esbuild": "0.28.2", "@types/react": "^19.0.0", "@types/react-dom": "^19.0.0" }
+}

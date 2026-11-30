@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+ui-src/node_modules/
+dist/
+build/
+*.log
+config.json
+.env*
+third_party/
+vendor/
+CLAUDE.md
