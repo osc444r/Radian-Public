@@ -2348,7 +2348,8 @@ button:disabled.primary, .primary:disabled { opacity: .35; }
 .rv-stage { overflow: hidden; }
 .rv-stage .rv-mfeed li { background: #0b0b0c; font-size: 12.5px; }
 .rv-stage .rv-mfeed li.new { background: #1e1e20; }
-.rv-cam { position: absolute; inset: 0; transform-origin: 0 0; transition: transform .25s linear; }
+.rv-cam { position: absolute; inset: 0; transform-origin: 0 0; }
+.rv-cam.following { transition: none; }   /* the camera sticks to the player: no lag when they move or turn */
 .rv-cam:not(.following) { transition: transform .35s ease; }
 .rv-stage.drawing .rv-map svg { cursor: crosshair; }
 .rv-p { cursor: pointer; }
