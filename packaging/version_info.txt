@@ -2,8 +2,8 @@
 # PyInstaller version resource for Radian Public. publish.ps1 fills in the version from radian_public/__init__.py.
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(1, 0, 0, 0),
-    prodvers=(1, 0, 0, 0),
+    filevers=(1, 0, 1, 0),
+    prodvers=(1, 0, 1, 0),
     mask=0x3f,
     flags=0x0,
     OS=0x40004,
@@ -19,12 +19,12 @@ VSVersionInfo(
           [
             StringStruct(u'CompanyName', u'Radian Public'),
             StringStruct(u'FileDescription', u'Radian Public'),
-            StringStruct(u'FileVersion', u'1.0.0'),
+            StringStruct(u'FileVersion', u'1.0.1'),
             StringStruct(u'InternalName', u'Radian Public'),
             StringStruct(u'LegalCopyright', u''),
             StringStruct(u'OriginalFilename', u'Radian Public.exe'),
             StringStruct(u'ProductName', u'Radian Public'),
-            StringStruct(u'ProductVersion', u'1.0.0'),
+            StringStruct(u'ProductVersion', u'1.0.1'),
           ]
         )
       ]
