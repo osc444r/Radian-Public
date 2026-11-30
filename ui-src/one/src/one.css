@@ -2506,3 +2506,10 @@ img.rv-gun.big { height: 26px; max-width: 120px; }
 .rv-seg3 > div { display: flex; gap: 3px; padding: 3px; border-radius: 9px; background: #0f0f10; }
 .rv-seg3 button { flex: 1; height: 26px; border-radius: 7px; background: transparent; border: 0; color: var(--t3); font-size: 12px; font-weight: 600; }
 .rv-seg3 button.on { background: #262628; color: var(--t1); }
+
+/* zoom: a pill on the map, bottom right, next to View */
+.rv-viewbtns .rv-zoom { height: 32px; margin: 0; padding: 0 3px; gap: 1px; border-radius: 10px; background: rgba(11,11,12,.85); border: 1px solid var(--line); }
+.rv-viewbtns .rv-zoom input { width: 76px; margin: 0 2px; }
+.rv-viewbtns .rv-zoom input:focus-visible { outline: none; }
+.rv-viewbtns .rv-zoom .rv-zoomval { min-width: 42px; color: var(--t2); }
+.rv-viewbtns .rv-zoom .rv-zoomval:hover { color: var(--t1); }

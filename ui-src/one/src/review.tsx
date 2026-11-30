@@ -668,6 +668,16 @@ function Player({ replay, item, onBack }: { replay: Replay; item?: ReplayItem; o
           </div>
 
           <div className="rv-viewbtns">
+            <div className="rv-zoom" title="Zoom (scroll on the map, + and -)">
+              <button type="button" onClick={() => zoomRef.current.by(1 / 1.25)} disabled={z <= 1} aria-label="Zoom out">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12" /></svg>
+              </button>
+              <input type="range" min={1} max={ZOOM_MAX} step={0.05} value={z} onChange={(e) => zoomAt(Number(e.target.value), S / 2, S / 2)} aria-label="Zoom" />
+              <button type="button" onClick={() => zoomRef.current.by(1.25)} disabled={z >= ZOOM_MAX} aria-label="Zoom in">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12M12 6v12" /></svg>
+              </button>
+              <button type="button" className="rv-zoomval" onClick={() => zoomRef.current.reset()} title="Reset zoom (0)">{Math.round(z * 100)}%</button>
+            </div>
             {follow != null ? <button type="button" className="rv-chipbtn on" onClick={() => setFollow(null)} title="Stop following (Esc)">Following {nameOf(follow)} ×</button> : null}
             <button type="button" className={`rv-chipbtn ${showOpts ? "on" : ""}`} onClick={() => setShowOpts((x) => !x)} aria-expanded={showOpts}>View</button>
             {showOpts ? (
@@ -841,16 +851,6 @@ function Player({ replay, item, onBack }: { replay: Replay; item?: ReplayItem; o
             {sp.exploded != null ? <span className="rv-tmark boom" style={{ left: `${(sp.exploded / L) * 100}%` }} title="Spike detonated"><SpikeGlyph kind="boom" size={14} /></span> : null}
             <span className="rv-thumb" style={{ left: `${pct}%` }} />
             <input type="range" min={0} max={L} step={ms} value={Math.min(t, L)} onChange={(e) => { setT(Number(e.target.value)); }} aria-label="Time in round" />
-          </div>
-          <div className="rv-zoom" title="Zoom (scroll on the map, + and -)">
-            <button type="button" onClick={() => zoomRef.current.by(1 / 1.25)} disabled={z <= 1} aria-label="Zoom out">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12" /></svg>
-            </button>
-            <input type="range" min={1} max={ZOOM_MAX} step={0.05} value={z} onChange={(e) => zoomAt(Number(e.target.value), S / 2, S / 2)} aria-label="Zoom" />
-            <button type="button" onClick={() => zoomRef.current.by(1.25)} disabled={z >= ZOOM_MAX} aria-label="Zoom in">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12M12 6v12" /></svg>
-            </button>
-            <button type="button" className="rv-zoomval" onClick={() => zoomRef.current.reset()} title="Reset zoom (0)">{Math.round(z * 100)}%</button>
           </div>
           <span className={`rv-time ${clockNow.phase}`}>{clockNow.phase === "over" ? clockNow.label : `${cd(clockNow.left)}`}<i>{clockNow.phase === "buy" ? " buy" : clockNow.phase === "planted" ? " spike" : ""}</i></span>
         </div>
